@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <title>Carlos Rogério – Portfólio Fotógrafo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfólio minimalista de fotografia – casamentos, família, batizados e momentos especiais por Carlos Rogério." />
+  <style>
+    :root {
+      --bg: #050509;
+      --bg-alt: #0b0b11;
+      --accent: #f5d07b;
+      --text: #f5f5f5;
+      --muted: #a7a7b3;
+      --card: #101018;
+      --border: #1f1f2a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #151524 0, #050509 55%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      min-height: 100vh;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-mark {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 6px 16px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      background: linear-gradient(135deg, rgba(245,208,123,0.07), rgba(5,5,9,0.9));
+    }
+
+    .logo-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .title-block h1 {
+      font-size: clamp(32px, 4vw, 40px);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .title-block span {
+      display: block;
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-text {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .hero-highlight {
+      font-size: 16px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .hero-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .pill {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(15,15,25,0.9);
+    }
+
+    .hero-card {
+      border-radius: 28px;
+      background: radial-gradient(circle at top left, rgba(245,208,123,0.12), #050509 55%);
+      border: 1px solid rgba(245,208,123,0.22);
+      padding: 20px 20px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 120% -10%, rgba(245,208,123,0.5), transparent 60%);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .hero-big {
+      font-size: 26px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hero-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(245,208,123,0.4);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .hero-meta small {
+      opacity: 0.9;
+    }
+
+    section {
+      margin-bottom: 52px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .card {
+      border-radius: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 20px 18px;
+    }
+
+    .about-text {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+
+    .packs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .pack {
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      padding: 18px 16px 16px;
+      background: linear-gradient(145deg, #0b0b14, #070711);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 170px;
+    }
+
+    .pack-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+    }
+
+    .pack-name {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .pack-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(245,208,123,0.35);
+    }
+
+    .pack-body {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .pack-body p {
+      margin-bottom: 3px;
+    }
+
+    .pack-price {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Masonry gallery */
+    .masonry-wrapper {
+      border-radius: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 18px 16px 6px;
+    }
+
+    .masonry {
+      column-count: 3;
+      column-gap: 16px;
+    }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 16px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 14px 35px rgba(0,0,0,0.45);
+    }
+
+    .masonry-item img {
+      width: 100%;
+      display: block;
+      transform: scale(1.03);
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      opacity: 0.98;
+    }
+
+    .masonry-item:hover img {
+      transform: scale(1.06);
+      opacity: 1;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .testimonial {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      padding: 16px 14px;
+      background: #090912;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .testimonial p {
+      margin-bottom: 6px;
+    }
+
+    .testimonial span {
+      font-size: 12px;
+      color: var(--text);
+      opacity: 0.9;
+    }
+
+    .contacts-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr);
+      gap: 24px;
+    }
+
+    .contact-list {
+      list-style: none;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .contact-list li + li {
+      margin-top: 6px;
+    }
+
+    .contact-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      opacity: 0.9;
+    }
+
+    .contact-value {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .conditions {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .cta-card {
+      border-radius: 18px;
+      border: 1px solid rgba(245,208,123,0.35);
+      padding: 16px 16px 14px;
+      background: radial-gradient(circle at top, rgba(245,208,123,0.22), #050509 65%);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cta-title {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .cta-button {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #101013;
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .masonry {
+        column-count: 2;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .masonry {
+        column-count: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .contacts-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      header {
+        margin-bottom: 42px;
+      }
+
+      .page {
+        padding-inline: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="brand">
+        <div class="logo-mark">
+          <span class="logo-dot"></span>
+          <span>Carlos Rogério</span>
+        </div>
+        <div class="logo-mark" aria-hidden="true">
+          <span>Fotografia Minimalista</span>
+        </div>
+      </div>
+
+      <div class="hero">
+        <div class="hero-text">
+          <div class="title-block">
+            <h1>Carlos Rogério Fotógrafo</h1>
+            <span>Casamentos · Família · Momentos Reais</span>
+          </div>
+          <p class="hero-highlight">
+            Registos elegantes, simples e emocionais de momentos que não se repetem.
+          </p>
+          <p>
+            Trabalho com uma abordagem discreta e minimalista, focada na luz, nos detalhes e na ligação entre pessoas.
+            Aqui encontra uma visão clara dos meus serviços, packs e forma de reserva.
+          </p>
+          <div class="hero-pill-row">
+            <div class="pill">Casamentos</div>
+            <div class="pill">Mini sessões Família &amp; Amor</div>
+            <div class="pill">Reportagem emocional</div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Informação de destaque">
+          <div class="hero-card-inner">
+            <div class="hero-tag">Disponível fins de semana</div>
+            <div class="hero-big">Mini Sessão Família &amp; Amor</div>
+            <div class="hero-sub">30 minutos · 10 imagens digitais · 1 impressão 15×20 cm</div>
+            <div class="hero-meta">
+              <span class="hero-badge">a partir de 80€</span>
+              <small>Reservas por email ou telemóvel</small>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <section id="sobre">
+      <div class="section-header">
+        <h2 class="section-title">Sobre mim</h2>
+        <p class="section-sub">Uma abordagem minimalista e emocional à fotografia.</p>
+      </div>
+      <div class="card">
+        <p class="about-text">
+          Sou um fotógrafo minimalista, com um gosto apurado por estilos diferentes de eventos.
+          Acredito que cada momento tem a sua própria estética e energia, e o meu foco é captar essa essência
+          de forma simples, elegante e emocional. Valorizo luz, detalhe e composição limpa para criar registos
+          que ficam para sempre.
+        </p>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="section-header">
+        <h2 class="section-title">Serviços &amp; Packs</h2>
+        <p class="section-sub">Escolha o pack que melhor se adapta ao seu momento.</p>
+      </div>
+
+      <div class="packs-grid">
+        <article class="pack">
+          <div class="pack-header">
+            <h3 class="pack-name">Pack Parceiro</h3>
+            <span class="pack-label">Sob consulta</span>
+          </div>
+          <div class="pack-body">
+            <p>Pack criado em conjunto com parceiros selecionados.</p>
+            <p>Ideal para quem procura algo totalmente ajustado ao evento.</p>
+            <p class="pack-price">Valor sob consulta</p>
+          </div>
+        </article>
+
+        <article class="pack">
+          <div class="pack-header">
+            <h3 class="pack-name">Mini Sessão — Família &amp; Amor</h3>
+            <span class="pack-label">Sessão curta</span>
+          </div>
+          <div class="pack-body">
+            <p>Duração: 30 min</p>
+            <p>Entrega: 10 imagens digitais + 1 impressão 15×20 cm</p>
+            <p class="pack-price">80€</p>
+          </div>
+        </article>
+
+        <article class="pack">
+          <div class="pack-header">
+            <h3 class="pack-name">Pack Classic — Casamento</h3>
+            <span class="pack-label">Casamento</span>
+          </div>
+          <div class="pack-body">
+            <p>Entrega: 300+ imagens editadas (USB + galeria online)</p>
+            <p>Registo completo dos momentos mais importantes do dia.</p>
+            <p class="pack-price">500€</p>
+          </div>
+        </article>
+
+        <article class="pack">
+          <div class="pack-header">
+            <h3 class="pack-name">Pack Silver</h3>
+            <span class="pack-label">Casamento</span>
+          </div>
+          <div class="pack-body">
+            <p>Cobertura completa + álbum digital.</p>
+            <p>Ideal para quem valoriza um registo físico em formato moderno.</p>
+            <p class="pack-price">950€</p>
+          </div>
+        </article>
+
+        <article class="pack">
+          <div class="pack-header">
+            <h3 class="pack-name">Pack Gold</h3>
+            <span class="pack-label">Premium</span>
+          </div>
+          <div class="pack-body">
+            <p>Cobertura completa do casamento.</p>
+            <p>Álbum impresso + vídeo highlight com os melhores momentos.</p>
+            <p class="pack-price">Valor sob consulta</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="section-header">
+        <h2 class="section-title">Portfólio</h2>
+        <p class="section-sub">Seleção de casamentos e momentos reais em estilo minimalista.</p>
+      </div>
+      <div class="masonry-wrapper">
+        <div class="masonry">
+        <figure class="masonry-item">
+          <img src="images/casamento-01.jpg" alt="Casamento 1">
+        </figure>
+        <figure class="masonry-item">
+          <img src="images/casamento-02.jpg" alt="Casamento 2">
+        </figure>
+        <figure class="masonry-item">
+          <img src="images/casamento-03.jpg" alt="Casamento 3">
+        </figure>
+        <figure class="masonry-item">
+          <img src="images/casamento-04.jpg" alt="Casamento 4">
+        </figure>
+        <figure class="masonry-item">
+          <img src="images/casamento-05.jpg" alt="Casamento 5">
+        </figure>
+        <figure class="masonry-item">
+          <img src="images/casamento-06.jpg" alt="Casamento 6">
+        </figure>
+        <figure class="masonry-item">
+          <img src="images/casamento-07.jpg" alt="Casamento 7">
+        </figure>
+        <figure class="masonry-item">
+          <img src="images/casamento-08.jpg" alt="Casamento 8">
+        </figure>
+        <figure class="masonry-item">
+          <img src="images/casamento-09.jpg" alt="Casamento 9">
+        </figure>
+        <figure class="masonry-item">
+          <img src="images/casamento-10.jpg" alt="Casamento 10">
+        </figure>
+        <figure class="masonry-item">
+          <img src="images/casamento-11.jpg" alt="Casamento 11">
+        </figure>
+        <figure class="masonry-item">
+          <img src="images/casamento-12.jpg" alt="Casamento 12">
+        </figure>
+        <figure class="masonry-item">
+          <img src="images/casamento-13.jpg" alt="Casamento 13">
+        </figure>
+        <figure class="masonry-item">
+          <img src="images/casamento-14.jpg" alt="Casamento 14">
+        </figure>
+        <figure class="masonry-item">
+          <img src="images/casamento-15.jpg" alt="Casamento 15">
+        </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="testemunhos">
+      <div class="section-header">
+        <h2 class="section-title">Testemunhos</h2>
+        <p class="section-sub">Algumas palavras de quem já confiou em mim.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <article class="testimonial">
+          <p>“Fotografias incríveis! Captou exatamente o que sentimos naquele dia.”</p>
+          <span>— Ana &amp; Rui</span>
+        </article>
+
+        <article class="testimonial">
+          <p>“Profissional, criativo e rápido na entrega. Recomendo a 100%.”</p>
+          <span>— Marta F.</span>
+        </article>
+
+        <article class="testimonial">
+          <p>“A sessão correu tão natural que nem demos pelo tempo passar. Resultado perfeito.”</p>
+          <span>— João &amp; Patrícia</span>
+        </article>
+
+        <article class="testimonial">
+          <p>“Tem um olhar único e minimalista que torna tudo mais elegante.”</p>
+          <span>— Inês M.</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="contactos">
+      <div class="section-header">
+        <h2 class="section-title">Contactos &amp; Reserva</h2>
+        <p class="section-sub">Fale comigo para agendar a sua data.</p>
+      </div>
+
+      <div class="contacts-layout">
+        <div class="card">
+          <ul class="contact-list">
+            <li>
+              <div class="contact-label">Email</div>
+              <div class="contact-value">carlos.rogerio1982@gmail.com</div>
+            </li>
+            <li>
+              <div class="contact-label">Telemóvel</div>
+              <div class="contact-value">963 001 708</div>
+            </li>
+            <li>
+              <div class="contact-label">Facebook</div>
+              <div class="contact-value">CR Fotógrafo Moita</div>
+            </li>
+            <li>
+              <div class="contact-label">Facebook</div>
+              <div class="contact-value">CarlosRogério Photografo</div>
+            </li>
+          </ul>
+
+          <div style="margin-top: 14px;" class="conditions">
+            Condições: reserva mediante sinal de 30%; restante na entrega.
+          </div>
+        </div>
+
+        <aside class="cta-card">
+          <div>
+            <div class="cta-title">Reservas e disponibilidade</div>
+            <p>
+              Envie a data, local e tipo de evento e respondo com toda a informação de forma clara e simples.
+              As vagas para fins de semana são limitadas.
+            </p>
+          </div>
+          <a class="cta-button" href="mailto:carlos.rogerio1982@gmail.com?subject=Reserva%20Sess%C3%A3o%20Fotogr%C3%A1fica">
+            Enviar pedido de reserva
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2025 Carlos Rogério — Fotografia Minimalista</span>
+      <span>Site portfólio para apresentação em digital / Netlify</span>
+    </footer>
+  </main>
+</body>
+</html>
